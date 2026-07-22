@@ -12,7 +12,6 @@ import { Texture } from "./Yuu API/Texture";
 import { lexy } from "./PlaygroundLexy";
 import { overTime } from "./Yuu API/MotionOverTime";
 import { SkyDome } from "./Yuu API/SkyDome";
-import { entity_Data } from "./Yuu API/Entity_Data";
 
 
 
@@ -50,9 +49,6 @@ async function start() {
     // spawnMovingCube(new Vector3(5, 1, -5));
 
     triggerTest(new Vector3(-25, 1, 25));
-
-    physicsTest(new Vector3(0, 1, 0), 'Static');
-    physicsTest(new Vector3(0, 1, -3), 'Animated');
 }
 
 function updateSkydome() {
@@ -250,35 +246,6 @@ function triggerTest(pos: Vector3) {
     });
 }
 
-function physicsTest(pos: Vector3, cubeBaseNodeType: "Static" | "Animated") {
-    const sphere = spawnPrimitive.sphere(12, 12, pos, 1.5, Quaternion.one, Color.red, 1, 'Sphere', 'Physics', undefined);
-
-    const cubeStartPos = pos.add(new Vector3(-3, 0, 0));
-    const cube = spawnPrimitive.cube(cubeStartPos, new Vector3(0.5, 2, 2), Quaternion.one, cubeBaseNodeType === "Static" ? Color.cyan : Color.lavender, 1, true, cubeBaseNodeType, undefined);
-
-    const dest = pos.add(new Vector3(1, 0, 0));
-    let count = 1
-
-    Async.setInterval(() => {
-        const dur = count * 1000;
-
-        overTime.moveTo.start(cube, dest, dur);
-
-        Async.setTimeout(() => {
-            sphere.velocity.set(Vector3.zero);
-
-            sphere.pos = pos;
-            cube.pos = cubeStartPos;
-        }, (count * 1000) + 1_000);
-
-        count++;
-
-        if (count >= 6) {
-            count = 1;
-        }
-    }, (count * 1000) + 2_000);
-}
-
 
 function createPaintablePlane(pos: Vector3, scale: Vector3, rot: Quaternion, color: Color, alpha: number, pixels: number, parent: Entity | undefined): Entity {
     const plane = spawnPrimitive.plane("Front", pos, scale, rot, color, alpha, "Concave", "Static", parent);
@@ -335,10 +302,6 @@ function createPaintableCone(pos: Vector3, columns: number, diameter: number, ro
 
     return cone;
 }
-
-
-
-
 
 
 
