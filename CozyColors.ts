@@ -251,7 +251,6 @@ function triggerTest(pos: Vector3) {
 }
 
 function physicsTest(pos: Vector3, cubeBaseNodeType: "Static" | "Animated") {
-
     const sphere = spawnPrimitive.sphere(12, 12, pos, 1.5, Quaternion.one, Color.red, 1, 'Sphere', 'Physics', undefined);
 
     const cubeStartPos = pos.add(new Vector3(-3, 0, 0));
@@ -336,6 +335,8 @@ function createPaintableCone(pos: Vector3, columns: number, diameter: number, ro
 
     return cone;
 }
+
+
 
 
 
